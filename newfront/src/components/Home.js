@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 
 import UserService from "../services/user.service";
+import EventBus from "../common/EventBus";
 
 const Home = () => {
   const [content, setContent] = useState("");
@@ -12,11 +13,17 @@ const Home = () => {
       },
       (error) => {
         const _content =
-          (error.response && error.response.data) ||
+          (error.response &&
+            error.response.data &&
+            error.response.data.message) ||
           error.message ||
           error.toString();
 
         setContent(_content);
+
+        if (error.response && error.response.status === 401) {
+          EventBus.dispatch("logout");
+        }
       }
     );
   }, []);
@@ -24,7 +31,12 @@ const Home = () => {
   return (
     <div className="container">
       <header className="jumbotron">
-        <h3>{content}</h3>
+        <p>{content}</p>
+        <div className="container">
+          <h2 className="display-3">Bienvenido a MatemAPIcas</h2>
+          <p>MatemAPIcas es una aplicación web para el correcto aprendizaje de ejercicios de matemáticas de nivel escolar &#40;tercer ciclo&#41;.</p>
+          <p><a className="btn btn-primary btn-lg" href="/resolver" role="button">Comenzar &raquo;</a></p>
+        </div>
       </header>
     </div>
   );
