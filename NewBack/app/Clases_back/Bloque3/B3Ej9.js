@@ -36,18 +36,9 @@ class B3Ej9 extends EjGenerico {
     let b = this.enunciado[0][1];
     let c = this.enunciado[0][2];
 
-    let ladoA = Math.sqrt(Math.pow(b[0]-a[0],2) + Math.pow(b[1]-a[1],2));
-    let ladoB = Math.sqrt(Math.pow(c[0]-b[0],2) + Math.pow(c[1]-b[1],2));
-    let ladoC = Math.sqrt(Math.pow(a[0]-c[0],2) + Math.pow(a[1]-c[1],2));
+    let area = Math.abs((a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])) / 2);
+    area = Math.round(area);
 
-    let semiperimetro = (ladoA + ladoB + ladoC) / 2;
-    let area = (ladoA * ladoB) / 2;
-
-    if(area % 1 >= 0.5) {
-      area = Math.ceil(area);
-    } else {
-      area = Math.floor(area);
-    }
 
     if(area === parseInt(this.input[0])) {
       this.explicacion.push(`¡Es correcto!`);
@@ -58,3 +49,5 @@ class B3Ej9 extends EjGenerico {
 }
 
 module.exports = B3Ej9;
+
+//ESTE ESTA MAL
