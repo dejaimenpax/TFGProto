@@ -27,7 +27,7 @@ class B2Ej5 extends EjGenerico {
     ],
     puntuacion = 10
   ) {
-    console.log("Ha entrado en constructor de Ej3B2");
+    console.log("Ha entrado en constructor de Ej3B5");
     super(
       "Bloque 3 - Formas Geométricas y Orientación Espacial",
       3.05, // 3.05 dice bloque 3 => ej 5
