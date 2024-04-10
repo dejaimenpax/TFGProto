@@ -66,7 +66,7 @@ const StatsPage = ({user}) => {
     const { submitted, scores, averages, correct, incorrect } = data;
 
     const chartData = {
-      labels: ['Correctos', 'Incorrectos'],
+      labels: ['Bien hechos', 'Necesitan mejorar (menos de 5 puntos)'],
       datasets: [
         {
           data: [correct, incorrect],
@@ -99,7 +99,7 @@ const StatsPage = ({user}) => {
     const { submitted, scores, averages, correct, incorrect } = data;
 
     const chartData = {
-      labels: ['Correctos', 'Incorrectos'],
+      labels: ['Bien hechos', 'Necesitan mejorar (menos de 5 puntos)'],
       datasets: [
         {
           data: [correct, incorrect],
