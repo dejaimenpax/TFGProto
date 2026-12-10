@@ -1,3 +1,3 @@
 module.exports = {
-  secret: "***REMOVED***"
+  secret: process.env.JWT_SECRET
 };

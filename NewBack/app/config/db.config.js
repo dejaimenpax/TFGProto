@@ -1,3 +1,3 @@
 module.exports = {
-  psw: '***REMOVED***'
+  uri: process.env.MONGODB_URI
 };
